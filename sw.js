@@ -1,5 +1,8 @@
-const CACHE_STATIC = 'app-static';
-const CACHE_DYNAMIC = 'app-dynamic';
+// Versionar los nombres permite invalidar las entradas antiguas al actualizar la app:
+// el activate elimina cualquier caché que no coincida con estos nombres.
+const VERSION = 'v2';
+const CACHE_STATIC = `app-static-${VERSION}`;
+const CACHE_DYNAMIC = `app-dynamic-${VERSION}`;
 
 const ARCHIVOS_ESTATICOS = [
   './',
@@ -19,11 +22,11 @@ self.addEventListener('install', (event) => {
       .then((cacheStatic) => {
         return cacheStatic.addAll(ARCHIVOS_ESTATICOS);
       })
-      .then(() => {
-        return self.skipWaiting();
-      })
       .catch((error) => {
         console.error('Error al precachear archivos estáticos:', error);
+      })
+      .then(() => {
+        return self.skipWaiting();
       })
   );
 });
